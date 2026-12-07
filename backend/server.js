@@ -19,7 +19,7 @@ app.use(express.json()) // Parse incoming JSON request bodies
 // -----------------------------------------------------------------------------
 let products = [
   {
-    id: 1,
+    id: "1",
     name: "Wireless Headphones",
     price: 89.99,
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
@@ -27,7 +27,7 @@ let products = [
     link: "https://e-commerce-web-app-three-gules.vercel.app/?product=1",
   },
   {
-    id: 2,
+    id: "2",
     name: "Smart Watch",
     price: 149.99,
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
@@ -35,7 +35,7 @@ let products = [
     link: "https://e-commerce-web-app-three-gules.vercel.app/?product=2",
   },
   {
-    id: 3,
+    id: "3",
     name: "Bluetooth Speaker",
     price: 59.99,
     image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80",
@@ -43,7 +43,7 @@ let products = [
     link: "https://e-commerce-web-app-three-gules.vercel.app/?product=3",
   },
   {
-    id: 4,
+    id: "4",
     name: "Mechanical Keyboard",
     price: 119.99,
     image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&q=80",
@@ -51,7 +51,7 @@ let products = [
     link: "https://e-commerce-web-app-three-gules.vercel.app/?product=4",
   },
   {
-    id: 5,
+    id: "5",
     name: "Wireless Mouse",
     price: 39.99,
     image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80",
@@ -59,7 +59,7 @@ let products = [
     link: "https://e-commerce-web-app-three-gules.vercel.app/?product=5",
   },
   {
-    id: 6,
+    id: "6",
     name: "USB-C Charger",
     price: 29.99,
     image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&q=80",
@@ -96,7 +96,7 @@ app.post("/api/products", (req, res) => {
   }
 
   const newProduct = {
-    id: nextId++,
+    id: String(nextId++),
     name,
     price: Number(price),
     image: image || "https://via.placeholder.com/500x500?text=No+Image",
