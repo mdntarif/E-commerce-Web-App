@@ -21,11 +21,20 @@ export default function ProductCard({ product }) {
     }
   }
 
+  const handleView = () => {
+    try {
+      if (!window.intempt) return
+      window.intempt.productView(String(product.id))
+    } catch (err) {
+      console.error('Intempt error:', err.message)
+    }
+  }
+
   return (
     <div className="product-card">
-      <img src={product.image} alt={product.name} className="product-image" />
+      <img src={product.image} alt={product.name} className="product-image" onClick={handleView} style={{ cursor: 'pointer' }} />
       <div className="product-info">
-        <h3 className="product-name">{product.name}</h3>
+        <h3 className="product-name" onClick={handleView} style={{ cursor: 'pointer' }}>{product.name}</h3>
         <p className="product-price">${product.price.toFixed(2)}</p>
         <button className="btn" onClick={handleAddToCart}>
           Add to Cart
