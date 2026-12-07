@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom"
 import { useCart } from "../context/CartContext.jsx"
 
-// Login trigger buttons — ask the user for their email/phone, then fire a login
-// event with that value as the userId. No real auth flow.
+// Login trigger buttons — ask the user for their email/phone, identify the visitor
+// with that value, then fire a login event. No real auth flow.
 export default function Navbar() {
   const { totalItems } = useCart()
 
@@ -12,6 +12,8 @@ export default function Navbar() {
 
     try {
       if (!window.intempt) return
+      // Tie this visitor's profile (and every later event) to the known user
+      window.intempt.identify({ userId: email })
       window.intempt.record({
         eventTitle: 'login',
         userId: email,
@@ -28,6 +30,8 @@ export default function Navbar() {
 
     try {
       if (!window.intempt) return
+      // Tie this visitor's profile (and every later event) to the known user
+      window.intempt.identify({ userId: phone })
       window.intempt.record({
         eventTitle: 'login',
         userId: phone,
